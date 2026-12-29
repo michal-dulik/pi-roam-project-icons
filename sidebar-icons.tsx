@@ -39,8 +39,8 @@ const boxOf = (project: WorkspaceId) => `${foldOf(project)} > span:not([aria-hid
 /** Without a pointer to hover with, Pi draws the fold arrow in the icon's place. This puts it beside the icon instead. */
 const showOnTouch = (project: WorkspaceId) => `
 	@media (hover: none) {
-		${boxOf(project)} { display: inline-flex; }
-		${foldOf(project)} > [aria-hidden] { position: absolute; inset-inline-end: calc(100% - 5px); scale: 0.7; }
+		${boxOf(project)} { display: inline-flex; translate: 2px; }
+		${foldOf(project)} > [aria-hidden] { position: absolute; inset-inline-end: calc(100% - 2px); scale: 0.7; }
 	}`;
 
 const replaceWith = (project: WorkspaceId, paint: string) => `
