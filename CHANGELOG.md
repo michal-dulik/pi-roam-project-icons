@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.0]
+
+- Icons and colors show on touch screens too, beside the fold arrow.
+
 ## [0.3.0]
 
 - Works alongside other plugins that draw projects in the sidebar: neither takes the other's place anymore.

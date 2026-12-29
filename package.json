@@ -1,6 +1,6 @@
 {
 	"name": "pi-roam-project-icons",
-	"version": "0.3.0",
+	"version": "0.4.0",
 	"description": "Give each project in the sidebar its own icon and color.",
 	"keywords": [
 		"pi-roam-plugin"
