@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { after, before, it } from "node:test";
+import { DESKTOP, PHONE } from "@earendil-works/pi-roam/v1/testing";
 import {
 	addProjects,
 	choose,
@@ -116,6 +117,25 @@ it("keeps more images than fit in one message", async () => {
 	assert.ok(size > 1024 * 1024, `only ${size} bytes`);
 	await page.browser.back();
 	await page.browser.wait(`document.querySelector('${PICKER}') === null`);
+});
+
+it("shows the icon beside the fold arrow on a touch screen, and still folds", async () => {
+	await page.browser.size(PHONE);
+	await page.browser.reload();
+	await page.browser.click("[data-coding-rail-open]");
+	await page.browser.wait(`document.querySelector('${fold("Web shop")}') !== null`);
+	await drawnAs("Web shop", "icon");
+	const widths = `[...document.querySelector('${fold("Web shop")}').children].map((each) => each.getBoundingClientRect().width > 0)`;
+	assert.deepEqual(await page.browser.evaluate(widths), [true, true]);
+	const open = `document.querySelector('${fold("Web shop")}').getAttribute("aria-expanded")`;
+	const before = await page.browser.evaluate<string>(open);
+	await page.browser.click(fold("Web shop"));
+	await page.browser.wait(`${open} !== "${before}"`);
+	await page.browser.click(fold("Web shop"));
+	await page.browser.wait(`${open} === "${before}"`);
+	await page.browser.size(DESKTOP);
+	await page.browser.reload();
+	await page.browser.wait(`document.querySelector('${fold("Web shop")}') !== null`);
 });
 
 it("goes back to Pi's folder", async () => {

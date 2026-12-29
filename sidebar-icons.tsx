@@ -32,10 +32,19 @@ export function SidebarIcons() {
 	});
 }
 
+const foldOf = (project: WorkspaceId) => `[data-coding-fold="${CSS.escape(project)}"]`;
 /** The box a row's icon is drawn in; its sibling, the fold arrow, is `aria-hidden`. */
-const boxOf = (project: WorkspaceId) => `[data-coding-fold="${CSS.escape(project)}"] > span:not([aria-hidden])`;
+const boxOf = (project: WorkspaceId) => `${foldOf(project)} > span:not([aria-hidden])`;
+
+/** Without a pointer to hover with, Pi draws the fold arrow in the icon's place. This puts it beside the icon instead. */
+const showOnTouch = (project: WorkspaceId) => `
+	@media (hover: none) {
+		${boxOf(project)} { display: inline-flex; }
+		${foldOf(project)} > [aria-hidden] { position: absolute; inset-inline-end: calc(100% - 5px); scale: 0.7; }
+	}`;
 
 const replaceWith = (project: WorkspaceId, paint: string) => `
+	${showOnTouch(project)}
 	${boxOf(project)} > * { display: none; }
 	${boxOf(project)}::before { content: ""; inline-size: 100%; block-size: 100%; ${paint} }`;
 
@@ -70,7 +79,7 @@ function GlyphStyle(props: {
 }
 
 function ColorStyle({ project, color }: { readonly project: WorkspaceId; readonly color: Look["color"] }) {
-	useStyles(`${boxOf(project)} > * { color: ${colorOf(color)}; }`);
+	useStyles(`${showOnTouch(project)} ${boxOf(project)} > * { color: ${colorOf(color)}; }`);
 	return null;
 }
 
