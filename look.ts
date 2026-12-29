@@ -15,11 +15,23 @@ export const COLORS = {
 
 export type ColorName = keyof typeof COLORS;
 
+const IMAGE = "image:";
+
+/** An uploaded image as the icon mark names it: `image:<id>`. */
+export type ImageName = `${typeof IMAGE}${string}`;
+
+export const imageName = (id: string): ImageName => `${IMAGE}${id}`;
+export const isImage = (icon: string | undefined): icon is ImageName => icon?.startsWith(IMAGE) ?? false;
+
 /** What someone chose for a project; `undefined` is Pi's own folder, or its own color. */
-export type Look = { readonly icon: IconName | undefined; readonly color: ColorName | undefined };
+export type Look = { readonly icon: IconName | ImageName | undefined; readonly color: ColorName | undefined };
 
 export function lookOf(marks: Readonly<Record<string, unknown>>): Look {
-	return { icon: knownKey(ICONS, marks[IconMark.name]), color: knownKey(COLORS, marks[ColorMark.name]) };
+	const icon = marks[IconMark.name];
+	return {
+		icon: typeof icon === "string" && isImage(icon) ? icon : knownKey(ICONS, icon),
+		color: knownKey(COLORS, marks[ColorMark.name]),
+	};
 }
 
 function knownKey<T extends object>(names: T, value: unknown): keyof T | undefined {

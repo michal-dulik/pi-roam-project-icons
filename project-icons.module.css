@@ -3,6 +3,12 @@
 	color: oklch(from var(--semantic-color-text-message-sender-1) calc(l + 0.07) 0.17 var(--hue));
 }
 
+.image {
+	inline-size: var(--semantic-dimension-size-icon);
+	block-size: var(--semantic-dimension-size-icon);
+	object-fit: contain;
+}
+
 [data-project-icon="open"],
 [aria-expanded="true"] [data-project-icon="closed"] {
 	display: none;
@@ -65,6 +71,16 @@
 	margin: 0;
 	opacity: 0;
 	cursor: inherit;
+}
+
+.group:disabled .choice {
+	opacity: 0.4;
+	cursor: default;
+}
+
+.actions {
+	display: flex;
+	gap: var(--semantic-dimension-space-gap-small);
 }
 
 .dot {

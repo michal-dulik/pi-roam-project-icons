@@ -112,6 +112,57 @@ it("changes a project's icon and color, and keeps them over a reload", async () 
 	await page.browser.colorScheme("light");
 });
 
+/** Picks a file in the open picker, as the browser's file dialog would. */
+const upload = (name: string, type: string, content: string) =>
+	page.browser.evaluate(
+		`(() => {
+			const files = new DataTransfer();
+			files.items.add(new File([${JSON.stringify(content)}], ${JSON.stringify(name)}, { type: ${JSON.stringify(type)} }));
+			const input = document.querySelector('${PICKER} input[type="file"]');
+			input.files = files.files;
+			input.dispatchEvent(new Event("change", { bubbles: true }));
+		})()`,
+	);
+const LOGO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60">
+	<rect width="120" height="60" rx="12" fill="#f15a22"/><circle cx="60" cy="30" r="18" fill="#fff"/></svg>`;
+const imageOn = (project: string) => `document.querySelector('${fold(project)} img[data-project-icon="image"]')`;
+
+it("takes an uploaded image as an icon, for any project", async () => {
+	await openPicker("Notes");
+	await upload("notes.txt", "text/plain", "not an image");
+	await page.browser.wait(`document.querySelector('${PICKER}').textContent.includes("can't be read as an image")`);
+	await upload("logo.svg", "image/svg+xml", LOGO);
+	await page.browser.wait(`${imageOn("Notes")} !== null`);
+	await upload("again.svg", "image/svg+xml", LOGO);
+	await page.browser.wait(
+		`document.querySelector('${PICKER} button:disabled, ${PICKER} [aria-busy="true"]') === null`,
+	);
+	const uploaded = `${PICKER} input[value^="image:"]`;
+	assert.equal(await page.browser.evaluate(`document.querySelectorAll('${uploaded}').length`), 1, "kept once");
+	await shot("upload");
+	await page.browser.back();
+	await page.browser.wait(`document.querySelector('${PICKER}') === null`);
+
+	await openPicker("Garage");
+	await page.browser.click(uploaded);
+	await page.browser.wait(`${imageOn("Garage")} !== null`);
+	await page.browser.back();
+	await page.browser.reload();
+	await page.browser.wait(`${imageOn("Garage")} !== null && ${imageOn("Notes")} !== null`);
+	assert.match(await page.browser.evaluate(`${imageOn("Garage")}.src`), /^data:image\/png/);
+});
+
+it("shows the folder again once an image is removed", async () => {
+	await openPicker("Notes");
+	await page.browser.evaluate(
+		`[...document.querySelectorAll('${PICKER} button')].find((each) => each.textContent === "Remove image").click()`,
+	);
+	await page.browser.wait(`${imageOn("Notes")} === null && ${imageOn("Garage")} === null`);
+	assert.deepEqual(await shown("Garage"), ["closed"]);
+	await page.browser.back();
+	await page.browser.wait(`document.querySelector('${PICKER}') === null`);
+});
+
 it("goes back to Pi's folder", async () => {
 	const plain = await colorOf("Notes");
 	await choose("Garage", "", "");

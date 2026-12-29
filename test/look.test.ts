@@ -13,3 +13,7 @@ it("falls back to the default for names it doesn't know", () => {
 	const marks = { [IconMark.name]: "from-a-newer-version", [ColorMark.name]: "toString" };
 	assert.deepEqual(lookOf(marks), { icon: undefined, color: undefined });
 });
+
+it("knows an uploaded image by its id", () => {
+	assert.equal(lookOf({ [IconMark.name]: "image:abc" }).icon, "image:abc");
+});
