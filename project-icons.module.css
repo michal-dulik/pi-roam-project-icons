@@ -1,21 +1,7 @@
-/* Lightness comes from the theme, so a color stays readable in light and dark mode. */
-.tint {
-	color: oklch(from var(--semantic-color-text-message-sender-1) calc(l + 0.07) 0.17 var(--hue));
-}
-
 .image {
 	inline-size: var(--semantic-dimension-size-icon);
 	block-size: var(--semantic-dimension-size-icon);
 	object-fit: contain;
-}
-
-[data-project-icon="open"],
-[aria-expanded="true"] [data-project-icon="closed"] {
-	display: none;
-}
-
-[aria-expanded="true"] [data-project-icon="open"] {
-	display: inline;
 }
 
 .picker {
@@ -88,5 +74,4 @@
 	inline-size: 1.125rem;
 	block-size: 1.125rem;
 	border-radius: 50%;
-	background: currentColor;
 }

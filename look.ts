@@ -1,7 +1,7 @@
 import { ICONS, type IconName } from "./icons.ts";
 import { ColorMark, IconMark } from "./marks.ts";
 
-/** Each color's hue in OKLCH. Lightness comes from the theme (project-icons.module.css). */
+/** Each color's hue in OKLCH. */
 export const COLORS = {
 	red: 25,
 	orange: 55,
@@ -14,6 +14,12 @@ export const COLORS = {
 } as const;
 
 export type ColorName = keyof typeof COLORS;
+
+/** A color for CSS. Its lightness comes from the theme, so it stays readable in light and dark mode. */
+export function colorOf(color: ColorName | undefined): string {
+	if (color === undefined) return "currentColor";
+	return `oklch(from var(--semantic-color-text-message-sender-1) calc(l + 0.07) 0.17 ${COLORS[color]})`;
+}
 
 const IMAGE = "image:";
 

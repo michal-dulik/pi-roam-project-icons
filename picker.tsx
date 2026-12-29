@@ -5,10 +5,10 @@ import { useDialog } from "@earendil-works/pi-roam/v1/web/kit";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { ICONS, type IconName } from "./icons.ts";
 import { MyImages } from "./images.ts";
-import { COLORS, type ColorName, type ImageName, imageId, imageName, type Look } from "./look.ts";
+import { COLORS, type ColorName, colorOf, type ImageName, imageId, imageName, type Look } from "./look.ts";
 import { ColorMark, IconMark } from "./marks.ts";
 import { messages } from "./messages.ts";
-import { ProjectIcon, tintOf } from "./project-icon.tsx";
+import { ProjectIcon } from "./project-icon.tsx";
 import styles from "./project-icons.module.css";
 import { iconUrlOf } from "./upload.ts";
 
@@ -107,9 +107,7 @@ function Picker({ workspace, name, look, onClose }: Picking & { readonly onClose
 							onChoose={() => choose({ ...chosen, color })}
 							value={color ?? ""}
 						>
-							<span {...tintOf(color)}>
-								<span className={styles.dot} />
-							</span>
+							<span className={styles.dot} style={{ background: colorOf(color) }} />
 						</Choice>
 					))}
 				</fieldset>

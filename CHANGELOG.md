@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.3.0]
+
+- Works alongside other plugins that draw projects in the sidebar: neither takes the other's place anymore.
+
 ## [0.2.1]
 
 - No limit on the number of uploaded images. The page loads only the ones it shows.

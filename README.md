@@ -31,7 +31,9 @@ it, and projects that used it show the folder again.
 
 - Your choices are yours alone. Other people on the same Pi see their own icons, and you see yours on every device.
 - On a touch screen the sidebar shows a fold arrow where the icon would be. That is how Pi draws projects there.
-- Pi lets one plugin draw a kind of row. If another plugin already draws projects, whichever loads first wins.
+- It works alongside plugins that add a count, a path or their own icons to projects. Theirs stay; an icon you chose is
+  drawn over theirs, on that project only. Plugins that replace the whole sidebar may draw projects their own way.
+- Someone invited to a single project, with no access to the rest of the Pi, can pick an icon but won't see it.
 - Uploaded images are stored in your Pi and sent nowhere else.
 - The interface is in English and Polish.
 
