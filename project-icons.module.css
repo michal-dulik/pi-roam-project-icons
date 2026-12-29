@@ -1,0 +1,76 @@
+/* Lightness comes from the theme, so a color stays readable in light and dark mode. */
+.tint {
+	color: oklch(from var(--semantic-color-text-message-sender-1) calc(l + 0.07) 0.17 var(--hue));
+}
+
+[data-project-icon="open"],
+[aria-expanded="true"] [data-project-icon="closed"] {
+	display: none;
+}
+
+[aria-expanded="true"] [data-project-icon="open"] {
+	display: inline;
+}
+
+.picker {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-large);
+}
+
+.group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.group legend {
+	padding: 0;
+	margin-block-end: var(--semantic-dimension-space-gap-small);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.choice {
+	position: relative;
+	display: grid;
+	place-items: center;
+	inline-size: var(--semantic-dimension-size-large);
+	block-size: var(--semantic-dimension-size-large);
+	border-radius: var(--semantic-dimension-radius-small);
+	color: var(--semantic-color-icon-secondary);
+	cursor: pointer;
+}
+
+.choice:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.choice:has(:checked) {
+	box-shadow: inset 0 0 0 2px var(--semantic-color-icon-primary);
+}
+
+.choice:has(:focus-visible) {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	outline-offset: 1px;
+}
+
+/* The radio covers its choice unseen, so clicks, focus and screen readers all meet the real control. */
+.choice input {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	opacity: 0;
+	cursor: inherit;
+}
+
+.dot {
+	display: block;
+	inline-size: 1.125rem;
+	block-size: 1.125rem;
+	border-radius: 50%;
+	background: currentColor;
+}

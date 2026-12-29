@@ -1,0 +1,27 @@
+import { ICONS, type IconName } from "./icons.ts";
+import { ColorMark, IconMark } from "./marks.ts";
+
+/** Each color's hue in OKLCH. Lightness comes from the theme (project-icons.module.css). */
+export const COLORS = {
+	red: 25,
+	orange: 55,
+	yellow: 90,
+	green: 145,
+	teal: 190,
+	blue: 250,
+	violet: 295,
+	pink: 350,
+} as const;
+
+export type ColorName = keyof typeof COLORS;
+
+/** What someone chose for a project; `undefined` is Pi's own folder, or its own color. */
+export type Look = { readonly icon: IconName | undefined; readonly color: ColorName | undefined };
+
+export function lookOf(marks: Readonly<Record<string, unknown>>): Look {
+	return { icon: knownKey(ICONS, marks[IconMark.name]), color: knownKey(COLORS, marks[ColorMark.name]) };
+}
+
+function knownKey<T extends object>(names: T, value: unknown): keyof T | undefined {
+	return typeof value === "string" && Object.hasOwn(names, value) ? (value as keyof T) : undefined;
+}

@@ -1,0 +1,48 @@
+# Project icons
+
+Give each project in the [Pi Roam](https://pi.dev/roam) sidebar its own icon and color.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/sidebar-dark.png">
+  <img src="images/sidebar.png" width="304" alt="Sidebar with five projects: an orange motorcycle, a plain folder, a green store, a violet cart and a blue truck">
+</picture>
+
+## Install
+
+```sh
+pi-roam plugin install git:github.com/michal-dulik/pi-roam-project-icons
+```
+
+Or paste `git:github.com/michal-dulik/pi-roam-project-icons` into **Plugins → Add plugin**. Needs Pi Roam 1.12 or a
+newer 1.x.
+
+## Use
+
+Right-click a project (or open its **⋯** menu) and pick **Icon and color…**. Changes apply as you click. To undo them,
+pick the folder and the gray dot.
+
+<img src="images/picker.png" width="640" alt="The picker: a row of eight colors above a grid of forty icons">
+
+## Good to know
+
+- Your choices are yours alone. Other people on the same Pi see their own icons, and you see yours on every device.
+- On a touch screen the sidebar shows a fold arrow where the icon would be. That is how Pi draws projects there.
+- Pi lets one plugin draw a kind of row. If another plugin already draws projects, whichever loads first wins.
+- The interface is in English and Polish.
+
+Missing an icon? [Material Symbols](https://fonts.google.com/icons) has thousands. Add one in `icons.ts` with its name in
+`messages.ts`, or open an issue.
+
+## Develop
+
+```sh
+npm install --ignore-scripts
+npm run check
+npm test        # needs Chrome or Chromium
+```
+
+To try your changes, run `pi-roam plugin install <this folder>` once, then `pi-roam apply` after each edit.
+
+## License
+
+[MIT](LICENSE). The icons are Google's Material Symbols, under Apache 2.0.

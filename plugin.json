@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "michal.project-icons",
+	"version": "0.1.0",
+	"title": "Project icons",
+	"description": "Give each project in the sidebar its own icon and color.",
+	"icon": "shapes",
+	"requires": ["pi.coding"]
+}
