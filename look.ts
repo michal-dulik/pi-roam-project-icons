@@ -21,6 +21,7 @@ const IMAGE = "image:";
 export type ImageName = `${typeof IMAGE}${string}`;
 
 export const imageName = (id: string): ImageName => `${IMAGE}${id}`;
+export const imageId = (icon: ImageName): string => icon.slice(IMAGE.length);
 export const isImage = (icon: string | undefined): icon is ImageName => icon?.startsWith(IMAGE) ?? false;
 
 /** What someone chose for a project; `undefined` is Pi's own folder, or its own color. */

@@ -163,6 +163,33 @@ it("shows the folder again once an image is removed", async () => {
 	await page.browser.wait(`document.querySelector('${PICKER}') === null`);
 });
 
+it("keeps more images than fit in one message", async () => {
+	await openPicker("Notes");
+	const count = `document.querySelectorAll('${PICKER} input[value^="image:"]').length`;
+	const start = await page.browser.evaluate<number>(count);
+	for (let seed = 1; seed <= 80; seed++) {
+		// Noise barely compresses: together these are well over the 1 MiB one message may hold.
+		await upload(
+			`${seed}.svg`,
+			"image/svg+xml",
+			`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><filter id="noise">
+				<feTurbulence baseFrequency="0.9" seed="${seed}"/></filter><rect width="60" height="60" filter="url(#noise)"/></svg>`,
+		);
+		await page.browser.wait(`${count} === ${start + seed}`);
+		await page.browser.wait(`document.querySelector('${PICKER} [aria-busy="true"]') === null`);
+	}
+	await page.browser.back();
+	await page.browser.reload();
+	await page.browser.wait(`document.querySelector('${fold("Notes")}') !== null`);
+	await openPicker("Notes");
+	const drawn = `[...document.querySelectorAll('${PICKER} img')]`;
+	await page.browser.wait(`${drawn}.length === ${start + 80}`);
+	const size = await page.browser.evaluate<number>(`${drawn}.reduce((sum, { src }) => sum + src.length, 0)`);
+	assert.ok(size > 1024 * 1024, `only ${size} bytes`);
+	await page.browser.back();
+	await page.browser.wait(`document.querySelector('${PICKER}') === null`);
+});
+
 it("goes back to Pi's folder", async () => {
 	const plain = await colorOf("Notes");
 	await choose("Garage", "", "");

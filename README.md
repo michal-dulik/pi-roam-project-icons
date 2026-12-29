@@ -32,7 +32,7 @@ it, and projects that used it show the folder again.
 - Your choices are yours alone. Other people on the same Pi see their own icons, and you see yours on every device.
 - On a touch screen the sidebar shows a fold arrow where the icon would be. That is how Pi draws projects there.
 - Pi lets one plugin draw a kind of row. If another plugin already draws projects, whichever loads first wins.
-- You can keep up to 50 images. They are stored in your Pi and sent nowhere else.
+- Uploaded images are stored in your Pi and sent nowhere else.
 - The interface is in English and Polish.
 
 Missing an icon? [Material Symbols](https://fonts.google.com/icons) has thousands. Add one in `icons.ts` with its name in

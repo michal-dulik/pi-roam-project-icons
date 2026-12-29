@@ -5,7 +5,7 @@ import { useDialog } from "@earendil-works/pi-roam/v1/web/kit";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { ICONS, type IconName } from "./icons.ts";
 import { MyImages } from "./images.ts";
-import { COLORS, type ColorName, type ImageName, imageName, type Look } from "./look.ts";
+import { COLORS, type ColorName, type ImageName, imageId, imageName, type Look } from "./look.ts";
 import { ColorMark, IconMark } from "./marks.ts";
 import { messages } from "./messages.ts";
 import { ProjectIcon, tintOf } from "./project-icon.tsx";
@@ -42,7 +42,7 @@ function Picker({ workspace, name, look, onClose }: Picking & { readonly onClose
 	const [chosen, setChosen] = useState(look);
 	const file = useRef<HTMLInputElement>(null);
 	const marksHold = useHeld(MyMarks, {}, []);
-	const imagesHold = useHeld(MyImages, {}, ["images"]);
+	const imagesHold = useHeld(MyImages, {}, ["ids"]);
 	const marks = marksHold.kind === "ready" ? marksHold.held : undefined;
 	const images = imagesHold.kind === "ready" ? imagesHold.held : undefined;
 	const choosing = useAction(marks);
@@ -74,10 +74,10 @@ function Picker({ workspace, name, look, onClose }: Picking & { readonly onClose
 	const remove = (image: ImageName) =>
 		changing.run(async (ctx) => {
 			await write({ ...chosen, icon: undefined }, ctx);
-			await images?.plain.remove({ id: image.slice(imageName("").length) }, ctx);
+			await images?.plain.remove({ id: imageId(image) }, ctx);
 		});
 
-	const uploaded = images?.data.images.map(({ id }) => imageName(id)) ?? [];
+	const uploaded = images?.data.ids.map(imageName) ?? [];
 	const chosenImage = uploaded.find((image) => image === chosen.icon);
 	const iconChoice = (icon: Look["icon"], label: string) => (
 		<Choice
