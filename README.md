@@ -3,8 +3,8 @@
 Give each project in the [Pi Roam](https://pi.dev/roam) sidebar its own icon and color, or your own logo.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/sidebar-dark.png">
-  <img src="images/sidebar.png" width="304" alt="Sidebar with five projects: an orange motorcycle, a plain folder, a green store, a violet cart and a blue truck">
+  <source media="(prefers-reduced-motion: reduce)" srcset="images/sidebar.png">
+  <img src="images/demo.gif" width="860" alt="Giving three projects an icon from the sidebar's menu: an orange motorcycle, a blue truck, and an uploaded logo">
 </picture>
 
 ## Install
